@@ -1,9 +1,15 @@
-name: Insecure Pipeline
+name: Hardened CI/CD Pipeline
 on: [push]
+
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    env:
+      API_URL: https://api.myserver.com/deploy
     steps:
-      - name: Deploy to Staging
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Secure Deploy
         run: |
-          curl -u "admin:password123" https://api.myserver.com/deploy
+          curl -u "admin:${{ secrets.DEPLOY_PASSWORD }}" $API_URL
