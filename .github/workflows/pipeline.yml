@@ -1,0 +1,9 @@
+name: Insecure Pipeline
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Staging
+        run: |
+          curl -u "admin:password123" https://api.myserver.com/deploy
